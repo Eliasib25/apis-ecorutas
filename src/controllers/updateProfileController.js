@@ -4,7 +4,7 @@ const validator = require('validator');
 const updateProfileController = {
   updateProfile: async (req, res) => {
     try {
-      const { names, lastnames, phone, email, address, currentPassword, newPassword } = req.body;
+      const { names, lastnames, phone, email, address, currentPassword, newPassword, last_latitude, last_longitude } = req.body;
 
       const authUser = req.user || {};
       const identificationtype = authUser.identificationtype;
@@ -57,6 +57,14 @@ const updateProfileController = {
 
       if (address !== undefined) {
         updateFields.address = address;
+      }
+
+      if (last_latitude !== undefined) {
+        updateFields.last_latitude = last_latitude;
+      }
+
+      if (last_longitude !== undefined) {
+        updateFields.last_longitude = last_longitude;
       }
 
       const wantsPasswordChange = currentPassword !== undefined || newPassword !== undefined;
